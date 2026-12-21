@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr. Biriyaniwala | Hyderabadi dum biryani and charcoal tandoor, Adelaide</title>
+<meta name="description" content="Hyderabadi dum biryani sealed under dough for ninety minutes, and a charcoal tandoor at 480°C. Opened at your table in Adelaide.">
+<meta name="theme-color" content="#0a0706">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23f0a032'%3E%3Ccircle cx='32' cy='9' r='4'/%3E%3Cpath d='M12 27c2-9 10-14 20-14s18 5 20 14z'/%3E%3Cpath d='M9 30h46v5H9zM14 38h36c5 5 6 9 4 14-2 4-7 7-12 7H22c-5 0-10-3-12-7-2-5-1-9 4-14z'/%3E%3C/g%3E%3C/svg%3E">
+<script>document.documentElement.className = 'js loading';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Shared marks -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="handi" viewBox="0 0 64 64">
+    <circle cx="32" cy="9" r="3.6"/>
+    <path d="M12 27c2-9 10-14 20-14s18 5 20 14z"/>
+    <path d="M10.500 29.500h43a2.500 2.500 0 0 1 0 5h-43a2.500 2.500 0 0 1 0-5z"/>
+    <path d="M15 38h34c5 4.500 6.500 9 4.500 13.500C51.700 56 47 59 41.500 59h-19C17 59 12.300 56 10.500 51.500 8.500 47 10 42.500 15 38z"/>
+  </symbol>
+</svg>
+
+<!-- 0. Loader: the lid leaves with the top half, the pot with the bottom -->
+<div class="loader" id="loader">
+  <div class="loader__half loader__half--top">
+    <svg class="loader__steam" viewBox="0 0 120 90" aria-hidden="true">
+      <path d="M30 88c-14-16 14-28 0-44s12-26 2-42"/>
+      <path d="M60 88c-14-18 14-30 0-46s12-26 2-40"/>
+      <path d="M90 88c-14-16 14-28 0-44s12-26 2-42"/>
+    </svg>
+    <svg class="loader__lid" viewBox="0 0 220 74" aria-hidden="true">
+      <circle cx="110" cy="10" r="8"/>
+      <path d="M36 72c6-34 36-52 74-52s68 18 74 52z"/>
+      <path class="loader__dent" d="M66 58c6-14 18-22 32-25M124 32c18 3 32 12 38 26"/>
+    </svg>
+  </div>
+  <div class="loader__half loader__half--bottom">
+    <svg class="loader__pot" viewBox="0 0 220 122" aria-hidden="true">
+      <path class="loader__dough" d="M28 2h164c9 0 9 14 0 14H28c-9 0-9-14 0-14z"/>
+      <path d="M44 22h132c26 18 32 40 22 62-9 20-30 34-54 34H76c-24 0-45-14-54-34-10-22-4-44 22-62z"/>
+      <path class="loader__dent" d="M40 52c-6 14-4 28 6 40M180 52c6 14 4 28-6 40"/>
+    </svg>
+    <div class="loader__read">
+      <p class="loader__msg" id="loaderMsg" role="status">Sealing the handi with dough</p>
+      <div class="loader__bar" aria-hidden="true"><i id="loaderBar"></i></div>
+      <p class="loader__num" id="loaderNum" aria-hidden="true">000</p>
+    </div>
+  </div>
+</div>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<!-- 1. Nav -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Mr. Biriyaniwala, back to top">
+    <svg class="brand__mark" aria-hidden="true"><use href="#handi"/></svg>
+    <span class="brand__name">Mr.<b>Biriyaniwala</b></span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a class="roll" href="#dum"><span data-text="The Dum">The Dum</span></a>
+    <a class="roll" href="#spices"><span data-text="Spices">Spices</span></a>
+    <a class="roll" href="#menu"><span data-text="Menu">Menu</span></a>
+    <a class="roll" href="#tandoor"><span data-text="Tandoor">Tandoor</span></a>
+    <a class="roll" href="#visit"><span data-text="Visit">Visit</span></a>
+  </nav>
+  <div class="nav__side">
+    <span class="pill" data-open-status><i aria-hidden="true"></i><span>Open daily from 11:30</span></span>
+    <a class="btn" data-phone-link data-magnetic href="tel:+61870100142"><span>Call to order</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="overlay"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" inert>
+  <nav class="overlay__links" aria-label="Menu">
+    <a href="#dum">The Dum</a>
+    <a href="#spices">Spices</a>
+    <a href="#menu">Menu</a>
+    <a href="#tandoor">Tandoor</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <div class="overlay__foot">
+    <span class="pill" data-open-status><i aria-hidden="true"></i><span>Open daily from 11:30</span></span>
+    <a data-phone-link href="tel:+61870100142"><span data-phone>(08) 7010 0142</span></a>
+  </div>
+</div>
+
+<main id="top" tabindex="-1">
+
+<!-- 2. Hero. One <article> per dish, in serving order.
+     data-clip = media/hero/<clip>.mp4 and <clip>-m.mp4, data-still = its first frame,
+     data-word = the giant word behind it, data-accent = the hero colour while it is served.
+     data-box = where the food sits in the clip, in % from its top left corner: left top right bottom.
+     The page uses it to keep the dish clear of the text. data-fade = how much of the clip's top and
+     bottom edge to fade, in %, for clips where something leaves the frame. -->
+<section class="hero" id="hero" aria-label="Eight dishes from the kitchen">
+  <h1 class="sr">Mr. Biriyaniwala, Hyderabadi dum biryani and charcoal tandoor in Adelaide</h1>
+
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <svg class="hero__arch" id="arch" viewBox="0 0 600 760" aria-hidden="true">
+    <path d="M40 760V330C40 214 128 168 206 118 250 90 284 58 300 14c16 44 50 76 94 104 78 50 166 96 166 212v430"/>
+    <path d="M66 760V336C66 232 146 190 220 142c40-26 66-52 80-84 14 32 40 58 80 84 74 48 154 90 154 194v424"/>
+  </svg>
+
+  <div class="hero__words" id="words" aria-hidden="true"></div>
+
+  <div class="hero__stage" id="stage" aria-hidden="true"></div>
+
+  <div class="hero__copy" id="dishes">
+    <article class="dish" data-clip="biryani" data-box="20 23 79 95" data-fade="24 4" data-still="handi-dum" data-word="Biriyani" data-accent="#f0a032">
+      <p class="dish__cat">Sealed in copper <span lang="hi">बिरयानी</span></p>
+      <h2 class="dish__title"><span class="line"><span>Hyderabadi dum</span></span> <span class="line"><em>biriyani</em></span></h2>
+      <p class="dish__text">Aged basmati, chicken on the bone and saffron milk, shut under a rope of dough for ninety minutes. We crack it open at your table, never before.</p>
+      <p class="dish__price">$24</p>
+    </article>
+    <article class="dish" data-clip="butter-chicken" data-box="16 17 84 84" data-fade="8 4" data-still="butter-chicken" data-word="Makhani" data-accent="#ff7d2e">
+      <p class="dish__cat">From the kadai <span lang="hi">मक्खनी</span></p>
+      <h2 class="dish__title"><span class="line"><span>Old Delhi</span></span> <span class="line"><em>butter chicken</em></span></h2>
+      <p class="dish__text">Charred tikka in tomatoes cooked down until they give up. Finished with white butter, then a little more white butter.</p>
+      <p class="dish__price">$23</p>
+    </article>
+    <article class="dish" data-clip="tandoori" data-box="20 27 78 87" data-fade="8 4" data-still="tandoori" data-word="Tandoori" data-accent="#ea4a2a">
+      <p class="dish__cat">Off the charcoal <span lang="hi">तंदूरी</span></p>
+      <h2 class="dish__title"><span class="line"><span>Twelve-hour</span></span> <span class="line"><em>tandoori chicken</em></span></h2>
+      <p class="dish__text">Overnight in yoghurt and Kashmiri chilli, then a few loud minutes at 480°C. The black bits are the best bits.</p>
+      <p class="dish__price">$19</p>
+    </article>
+    <article class="dish" data-clip="seekh" data-box="10 14 90 95" data-fade="8 4" data-still="seekh" data-word="Seekh" data-accent="#c9874a">
+      <p class="dish__cat">On the skewer <span lang="hi">सीख</span></p>
+      <h2 class="dish__title"><span class="line"><span>Hand-pressed</span></span> <span class="line"><em>lamb seekh</em></span></h2>
+      <p class="dish__text">South Australian lamb, minced twice with green chilli and ginger, pressed on by hand and brushed with ghee while it still spits.</p>
+      <p class="dish__price">$18</p>
+    </article>
+    <article class="dish" data-clip="paneer" data-box="18 14 81 88" data-fade="8 4" data-still="paneer" data-word="Tikka" data-accent="#f58b2c">
+      <p class="dish__cat">Vegetarian, no apologies <span lang="hi">पनीर</span></p>
+      <h2 class="dish__title"><span class="line"><span>Charred</span></span> <span class="line"><em>paneer tikka</em></span></h2>
+      <p class="dish__text">Paneer pressed in-house, capsicum, red onion and an orange marinade that has ended several arguments about needing meat.</p>
+      <p class="dish__price">$17</p>
+    </article>
+    <article class="dish" data-clip="dal" data-box="23 14 75 95" data-fade="8 4" data-still="dal" data-word="Dal" data-accent="#bf7448">
+      <p class="dish__cat">Overnight pot <span lang="hi">दाल</span></p>
+      <h2 class="dish__title"><span class="line"><span>Last night’s</span></span> <span class="line"><em>dal makhani</em></span></h2>
+      <p class="dish__text">Black lentils and kidney beans left on the embers after we lock up. By lunch they have turned to silk.</p>
+      <p class="dish__price">$16</p>
+    </article>
+    <article class="dish" data-clip="naan" data-box="8 12 95 90" data-fade="8 14" data-still="naan" data-word="Naan" data-accent="#e6bd78">
+      <p class="dish__cat">Slapped to the wall <span lang="hi">नान</span></p>
+      <h2 class="dish__title"><span class="line"><span>Garlic butter</span></span> <span class="line"><em>naan</em></span></h2>
+      <p class="dish__text">Ninety seconds on the clay, blistered, buttered and torn. Order one each. You will not share it well.</p>
+      <p class="dish__price">$5.50</p>
+    </article>
+    <article class="dish" data-clip="lassi" data-box="36 11 62 90" data-fade="8 16" data-still="lassi" data-word="Lassi" data-accent="#ffc35a">
+      <p class="dish__cat">For the chilli <span lang="hi">लस्सी</span></p>
+      <h2 class="dish__title"><span class="line"><span>Kesar mango</span></span> <span class="line"><em>lassi</em></span></h2>
+      <p class="dish__text">Thick yoghurt, Kesar mango, pistachio and saffron. The fire brigade, served in a tall glass.</p>
+      <p class="dish__price">$8</p>
+    </article>
+  </div>
+
+  <nav class="hero__index" id="index" aria-label="Dishes"></nav>
+
+  <div class="badge" aria-hidden="true">
+    <svg class="badge__ring" viewBox="0 0 200 200">
+      <defs><path id="ringPath" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/></defs>
+      <text><textPath href="#ringPath" textLength="496" lengthAdjust="spacing">MR. BIRIYANIWALA ✦ HYDERABADI DUM BIRYANI ✦ ADELAIDE ✦</textPath></text>
+    </svg>
+    <svg class="badge__mark"><use href="#handi"/></svg>
+  </div>
+
+  <div class="hero__foot">
+    <div class="strip" id="strip" role="group" aria-label="Jump to a dish"></div>
+    <div class="hero__bar" aria-hidden="true"><i id="heroBar"></i></div>
+  </div>
+</section>
+
+<!-- 3. Marquee -->
+<div class="marquee" id="marquee" aria-hidden="true">
+  <div class="marquee__row"><p>Dum Pukht <i>✦</i> Saffron <i>✦</i> Sealed in Copper <i>✦</i> <span lang="hi">बिरयानी</span> <i>✦</i> Aged Basmati <i>✦</i> Ninety Minutes <i>✦</i> </p></div>
+  <div class="marquee__row marquee__row--2"><p>Live charcoal <i>✦</i> <span lang="hi">तंदूर</span> <i>✦</i> Ghee, then more ghee <i>✦</i> Twelve-hour marinade <i>✦</i> <span lang="hi">दम</span> <i>✦</i> Opened at your table <i>✦</i> </p></div>
+</div>
+
+<!-- 4. The Dum. A <span class="inlay" data-film="..."> is a small film that opens between the words. -->
+<section class="dum wrap" id="dum" aria-labelledby="dumTitle">
+  <h2 class="eyebrow" id="dumTitle"><span>01</span> The Dum</h2>
+  <p class="dum__text" id="manifesto">Dum means breath, and we hold ours for ninety minutes. Rice, chicken and eleven spices <span class="inlay" data-film="spices"></span> go into a copper handi. The lid goes on, a rope of dough goes round, and the steam <span class="inlay" data-film="steam"></span> has nowhere to go but back into the rice. No stirring. No peeking. Next door the charcoal <span class="inlay" data-film="tandoori"></span> handles anyone who cannot wait.</p>
+</section>
+
+<!-- 5. Five steps -->
+<section class="steps" id="steps" aria-labelledby="stepsTitle">
+  <div class="steps__track">
+    <header class="steps__intro">
+      <p class="eyebrow"><span>02</span> Five steps · One lid</p>
+      <h2 class="title" id="stepsTitle"><span class="line"><span>Ninety minutes</span></span> <span class="line"><span>you will <em>never</em></span></span> <span class="line"><span>see us skip.</span></span></h2>
+    </header>
+    <article class="step">
+      <div class="step__media" data-cursor="Look"><video data-small data-film="tandoori"></video></div>
+      <div class="step__copy"><h3>Marinate <span lang="hi">मसाला</span></h3><p>Yoghurt, chilli, ginger and patience. The chicken goes in the night before and comes out with opinions.</p><b>12 hours</b></div>
+    </article>
+    <article class="step step--low">
+      <div class="step__media" data-cursor="Look"><video data-small data-film="ingredients"></video></div>
+      <div class="step__copy"><h3>Parboil <span lang="hi">चावल</span></h3><p>Aged basmati, pulled from the water at seven tenths cooked. The handi finishes the sum.</p><b>6 minutes</b></div>
+    </article>
+    <article class="step">
+      <div class="step__media" data-cursor="Look"><video data-small data-film="gravy-pour"></video></div>
+      <div class="step__copy"><h3>Layer <span lang="hi">परत</span></h3><p>Meat, rice, fried onion, mint, saffron milk, ghee. Then all of it again, because we are not monsters.</p><b>By hand</b></div>
+    </article>
+    <article class="step step--low">
+      <div class="step__media" data-cursor="Dum"><img src="media/img/handi-dum.webp" alt="" width="1600" height="900" loading="lazy"></div>
+      <div class="step__copy"><h3>Seal <span lang="hi">दम</span></h3><p>A rope of dough, pressed round the rim until the pot stops breathing. Now everyone waits, including us.</p><b>90 minutes</b></div>
+    </article>
+    <article class="step">
+      <div class="step__media" data-cursor="Dum"><video data-small data-film="biryani"></video></div>
+      <div class="step__copy"><h3>Lift <span lang="hi">खुशबू</span></h3><p>We crack the crust in front of you. The first cloud of steam belongs to the table. Lean in.</p><b>One breath</b></div>
+    </article>
+  </div>
+</section>
+
+<!-- 6. The word opens onto the film. data-word is what gets cut out: the zoom goes through its first I. -->
+<section class="lid" id="lid" data-word="BIRIYANI" aria-label="Biriyani, opened at the table">
+  <div class="lid__film"><video data-film="biryani"></video></div>
+  <div class="lid__tint" aria-hidden="true"></div>
+  <canvas class="lid__mask" aria-hidden="true"></canvas>
+  <p class="lid__caption title"><span class="line"><span>Opened at the table.</span></span> <span class="line"><span><em>Never before.</em></span></span></p>
+</section>
+
+<!-- 7. Spices. Each name turns into its data-hi on hover. -->
+<section class="spices" id="spices" aria-labelledby="spicesTitle">
+  <div class="spices__film" data-cursor="Look">
+    <video data-film="spices"></video>
+    <p class="spices__count" aria-hidden="true"><b id="spiceNow">01</b>/<span id="spiceAll">11</span></p>
+  </div>
+  <div class="spices__side">
+    <p class="eyebrow"><span>03</span> In the handi</p>
+    <h2 class="title" id="spicesTitle"><span class="line"><span>Eleven spices.</span></span> <span class="line"><span><em>Toasted</em> every</span></span> <span class="line"><span>morning.</span></span></h2>
+    <ul class="spices__list" id="spiceList">
+      <li><b data-hi="केसर">Saffron</b><span>Soaked in warm milk, counted like money.</span></li>
+      <li><b data-hi="हरी इलायची">Green cardamom</b><span>The one you bite by accident and forgive.</span></li>
+      <li><b data-hi="बड़ी इलायची">Black cardamom</b><span>Smoke, camphor, and a bad temper.</span></li>
+      <li><b data-hi="लौंग">Cloves</b><span>Four per pot. Five is a dentist.</span></li>
+      <li><b data-hi="दालचीनी">Cinnamon</b><span>Bark, not powder. This is not a latte.</span></li>
+      <li><b data-hi="चक्र फूल">Star anise</b><span>One star. The only one-star thing here.</span></li>
+      <li><b data-hi="तेज पत्ता">Bay leaf</b><span>Whoever finds it does the dishes.</span></li>
+      <li><b data-hi="जावित्री">Mace</b><span>Nutmeg’s quieter, better-dressed sister.</span></li>
+      <li><b data-hi="जायफल">Nutmeg</b><span>Three strokes on the grater, no more.</span></li>
+      <li><b data-hi="शाही जीरा">Royal cumin</b><span>Thinner, darker, and knows it.</span></li>
+      <li><b data-hi="काली मिर्च">Black pepper</b><span>Cracked, so you hear it first.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. Menu. Both lists are filled from MENU at the top of js/main.js. -->
+<section class="menu wrap" id="menu" aria-labelledby="menuTitle">
+  <p class="eyebrow"><span>04</span> The Menu</p>
+  <h2 class="title" id="menuTitle"><span class="line"><span>Made for the</span></span> <span class="line"><span><em>whole</em> table.</span></span></h2>
+  <ul class="signature" id="signature"></ul>
+  <div class="card" id="card">
+    <div class="card__tabs" id="tabs" role="tablist" aria-label="Full menu"></div>
+    <div id="panels"></div>
+    <p class="card__note"><i class="veg" aria-hidden="true"></i> Vegetarian. Tell us about allergies and we will tell you the truth.</p>
+  </div>
+</section>
+<div class="thumb" id="thumb" aria-hidden="true"></div>
+
+<!-- 9. Tandoor -->
+<section class="tandoor" id="tandoor" aria-labelledby="tandoorTitle">
+  <div class="tandoor__bg" aria-hidden="true"><img src="media/img/embers.webp" alt="" width="1600" height="900" loading="lazy"></div>
+  <canvas class="tandoor__sparks" id="sparks" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow"><span>05</span> From the tandoor</p>
+    <div class="tandoor__head">
+      <h2 class="title" id="tandoorTitle"><span class="line"><span>Fire does</span></span> <span class="line"><span>the <em>talking.</em></span></span></h2>
+      <p class="tandoor__heat"><b data-count="480">480</b>°C</p>
+    </div>
+    <p class="tandoor__text">Live charcoal, clay walls, no dial. Our tandoor chef reads the heat with the back of his hand, which is why he also chooses the music.</p>
+    <div class="tilts">
+      <article class="tilt" data-cursor="Fire"><video data-small data-film="tandoori"></video><div><h3>Tandoori chicken</h3><p>Overnight in Kashmiri chilli. Eight minutes in hell.</p></div></article>
+      <article class="tilt" data-cursor="Fire"><video data-small data-film="seekh"></video><div><h3>Lamb seekh</h3><p>Pressed on by hand. It should drip. Let it.</p></div></article>
+      <article class="tilt" data-cursor="Fire"><video data-small data-film="paneer"></video><div><h3>Paneer tikka</h3><p>Gets the same flame and none of the pity.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Pour -->
+<section class="pour" id="pour" aria-label="Butter, ghee, patience">
+  <div class="pour__stick">
+    <div class="pour__film"><video data-film="gravy-pour"></video></div>
+    <p class="pour__words"><span>Butter.</span> <span><em>Ghee.</em></span> <span>Patience.</span></p>
+  </div>
+</section>
+<div class="dishes wrap">
+  <figure data-cursor="Taste"><div><video data-small data-film="butter-chicken"></video></div><figcaption>Butter chicken</figcaption></figure>
+  <figure data-cursor="Taste"><div><video data-small data-film="dal"></video></div><figcaption>Dal makhani</figcaption></figure>
+  <figure data-cursor="Taste"><div><video data-small data-film="naan"></video></div><figcaption>Garlic naan</figcaption></figure>
+  <figure data-cursor="Taste"><div><video data-small data-film="lassi"></video></div><figcaption>Mango lassi</figcaption></figure>
+</div>
+
+<!-- 11. House rules: add or remove a <blockquote>, the dots follow -->
+<section class="rules wrap" id="rules" aria-roledescription="carousel" aria-labelledby="rulesTitle">
+  <h2 class="eyebrow" id="rulesTitle"><span>06</span> House rules</h2>
+  <div class="rules__stack" id="rulesStack" aria-live="polite">
+    <blockquote>Leftovers are a compliment. <em>Containers are on the house.</em></blockquote>
+    <blockquote>The lid comes off at the table. <em>Phones may eat first, once.</em></blockquote>
+    <blockquote>Ask for it mild and we will do it. <em>We will also call your mother.</em></blockquote>
+    <blockquote>The last seekh goes to whoever <em>stops being polite about it.</em></blockquote>
+  </div>
+  <div class="rules__nav">
+    <button type="button" id="rulePrev" aria-label="Previous rule" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="rules__dots" id="ruleDots"></div>
+    <button type="button" id="ruleNext" aria-label="Next rule" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<!-- 12. Visit -->
+<section class="visit" id="visit" aria-labelledby="visitTitle">
+  <div class="visit__film" aria-hidden="true"><video data-film="storefront"></video></div>
+  <div class="wrap">
+    <p class="eyebrow"><span>07</span> Visit</p>
+    <h2 class="title title--big" id="visitTitle"><span class="line"><span>Come lift</span></span> <span class="line"><span>the <em>lid.</em></span></span></h2>
+    <dl class="counters">
+      <div><dt>on dum</dt><dd><b data-count="90">90</b> min</dd></div>
+      <div><dt>spices, toasted daily</dt><dd><b data-count="11">11</b></dd></div>
+      <div><dt>in the tandoor</dt><dd><b data-count="480">480</b>°C</dd></div>
+      <div><dt>marinade</dt><dd><b data-count="12">12</b> hrs</dd></div>
+    </dl>
+    <div class="visit__info">
+      <div class="visit__now">
+        <p class="visit__clock"><time id="clock">00:00</time></p>
+        <p>in <span data-city>Adelaide</span></p>
+        <span class="pill" data-open-status><i aria-hidden="true"></i><span>Open daily from 11:30</span></span>
+      </div>
+      <div><h3>Find us</h3><p data-address>42 Saffron Lane<br>Adelaide SA 5000</p><p><a class="under" data-phone-link href="tel:+61870100142"><span data-phone>(08) 7010 0142</span></a><br><a class="under" data-instagram href="https://www.instagram.com/" target="_blank" rel="noopener">@mr.biriyaniwala</a></p></div>
+      <div><h3>Hours</h3><table class="hours" id="hours"><tbody><tr><th scope="row">Every day</th><td>from 11:30</td></tr></tbody></table></div>
+    </div>
+    <div class="ctas">
+      <a href="tel:+61870100142" data-phone-link><span>Call to order</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></a>
+      <a href="#menu"><span>Read the menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9"/></svg></a>
+      <a href="https://www.google.com/maps" data-directions target="_blank" rel="noopener"><span>Get directions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 13. Footer -->
+<footer class="foot">
+  <div class="wrap foot__top">
+    <p class="foot__ask"><em>Ek plate aur?</em><span>One more plate? The answer is yes.</span></p>
+    <a class="btn" href="#top" data-magnetic><span>Back to the first dish</span></a>
+  </div>
+  <p class="foot__mark" id="mark" aria-label="Biriyaniwala">BIRIYANIWALA</p>
+  <div class="wrap foot__end"><p>© <span data-year>2026</span> Mr. Biriyaniwala, Adelaide</p><p>Leftovers are a compliment.</p></div>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i class="cursor__dot"></i><span class="cursor__ring"><b></b></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

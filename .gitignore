@@ -1,0 +1,10 @@
+# Local Claude Code skills and preview settings
+.claude/
+
+# Half-written renders from scripts/process.sh
+*.part.mp4
+
+# OS and tools
+.DS_Store
+Thumbs.db
+.vercel

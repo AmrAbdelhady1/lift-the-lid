@@ -112,11 +112,17 @@ main:focus { outline: none; }
 .clip { position: absolute; aspect-ratio: 16 / 9; visibility: hidden; will-change: transform, filter, opacity;
   -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 var(--fade-top, 4%), #000 calc(100% - var(--fade-bottom, 4%)), transparent); -webkit-mask-composite: source-in;
   mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 var(--fade-top, 4%), #000 calc(100% - var(--fade-bottom, 4%)), transparent); mask-composite: intersect; }
-/* Under the loader, the sections below the hero join one at a time (lay in lib/motion/index.ts),
+/* Under the loader, the sections below the hero join two at a time (lay in lib/motion/index.ts),
    so a phone never has to lay out the whole page in one go. */
 .loading main > :not(.hero, .pin-spacer, .is-laid), .loading .foot:not(.is-laid) { display: none; }
 /* The arch waits for layout() to place it. */
 .loading .hero__arch { visibility: hidden; }
+/* The first dish is painted under the loader from the first frame, a little larger than layout() will make it:
+   a photo that grew as the loader opened would count as a new, later largest paint. */
+.loading .clip--first { visibility: visible; left: 12%; top: 12%; width: 88vw; }
+@media (max-width: 900px) and (orientation: portrait) { .loading .clip--first { left: 0; top: 11%; width: 100vw; } }
+@media (max-width: 600px) and (orientation: portrait) { .loading .clip--first { left: -36%; width: 172vw; } }
+html:not(.js) .hero__stage { display: none; }
 .clip img, .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* The still is the clip's own first frame. The video only appears once a frame has decoded. */
 .clip video { opacity: 0; transition: opacity .25s linear; }

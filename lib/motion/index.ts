@@ -78,35 +78,36 @@ async function boot(env: Env) {
   (async () => {
     const box = $('#loader'), num = $('#loaderNum'), bar = $('#loaderBar'), msg = $('#loaderMsg');
     const lines = ['Sealing the handi with dough', 'Slow-cooking on dum', 'Lifting the lid'];
-    const s = { v: 0, fonts: 0 };
+    const s = { v: 0, fonts: 0, photo: 0, built: 0 };
     const paint = () => {
       num.textContent = String(Math.round(s.v)).padStart(3, '0');
       gsap.set(bar, { scaleX: s.v / 100 });
       const line = lines[s.v < 40 ? 0 : s.v < 85 ? 1 : 2]; if (msg.textContent !== line) msg.textContent = line;
     };
-    const follow = () => { s.v += (Math.min(96, s.fonts * 20 + hero.firstProgress() * 80) - s.v) * .09; paint(); };
+    const follow = () => { s.v += (s.fonts * 40 + s.photo * 30 + s.built * 26 - s.v) * .15; paint(); };
     gsap.ticker.add(follow);
-    fonts.then(() => { s.fonts = 1; });
-    await Promise.race([Promise.all([fonts, hero.first]), wait(4500)]);
+    fonts.then(() => { s.fonts = 1; }); hero.photo.then(() => { s.photo = 1; }); built.then(() => { s.built = 1; });
+    // Opens onto the first dish's photo. Its clip is still loading, and takes over from the same frame.
+    await Promise.race([Promise.all([fonts, hero.photo]), wait(2500)]);
     await built;
     gsap.ticker.remove(follow);
-    if (!REDUCED) await gsap.to(s, { v: 100, duration: .6, ease: 'power2.inOut', onUpdate: paint });
-    hero.fit();   // place everything while it is still covered
     root.classList.remove('loading');
     ScrollTrigger.refresh();
-    if (REDUCED) { box.remove(); hero.start(); return; }
+    hero.start(); lenis?.start();
+    if (REDUCED) { box.remove(); return; }
     gsap.timeline({ onComplete: () => box.remove() })
-      .to(['.loader__read', '.loader__steam'], { autoAlpha: 0, duration: .3 })
-      .to('.loader__half--top', { yPercent: -101, duration: 1.1, ease: 'expo.inOut' }, .15)
-      .to('.loader__half--bottom', { yPercent: 101, duration: 1.1, ease: 'expo.inOut' }, .15)
-      .add(() => { hero.start(); lenis?.start(); }, .7);
+      .to(s, { v: 100, duration: .15, ease: 'none', onUpdate: paint })
+      .to(['.loader__read', '.loader__steam'], { autoAlpha: 0, duration: .15 }, .1)
+      .to('.loader__half--top', { yPercent: -101, duration: .7, ease: 'power3.inOut' }, 0)
+      .to('.loader__half--bottom', { yPercent: 101, duration: .7, ease: 'power3.inOut' }, 0);
   })();
 }
 
-/** Bring in the sections below the hero, one per frame. globals.css hides them until then. */
+/** Bring in the sections below the hero, two per frame. globals.css hides them until then. */
 async function lay() {
-  for (const s of [...$$('main > :not(.hero, .pin-spacer)'), $('.foot')]) {
-    s.classList.add('is-laid');
+  const all = [...$$('main > :not(.hero, .pin-spacer)'), $('.foot')];
+  while (all.length) {
+    all.splice(0, 2).forEach(s => s.classList.add('is-laid'));
     await Promise.race([new Promise(r => requestAnimationFrame(() => setTimeout(r))), wait(50)]);   // hidden tabs get no frames
   }
 }

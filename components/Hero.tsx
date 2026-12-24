@@ -3,8 +3,13 @@ import { DISHES, SITE, price } from '@/lib/site';
 /** 2. Hero: eight dishes, scrubbed by scroll. The clips, giant words and the
     index are added by lib/motion/hero.ts, which also fits them around the text. */
 export function Hero() {
+  const still = `/media/img/${DISHES[0].still}`;
   return (
     <section className="hero" id="hero" aria-label="Eight dishes from the kitchen">
+      {/* React moves these into the head: the first dish's photo is what the loader opens onto, so ask for it first. */}
+      <link rel="preload" as="image" href={still + '-m.webp'} media="(max-width: 900px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={still + '.webp'} media="(min-width: 900.02px)" fetchPriority="high" />
+
       <h1 className="sr">{SITE.name}, Hyderabadi dum biryani and charcoal tandoor in {SITE.city}</h1>
 
       <div className="hero__glow" aria-hidden="true" />
@@ -15,7 +20,15 @@ export function Hero() {
       </svg>
 
       <div className="hero__words" id="words" aria-hidden="true" />
-      <div className="hero__stage" id="stage" aria-hidden="true" />
+      <div className="hero__stage" id="stage" aria-hidden="true">
+        <div className="clip clip--first">
+          {/* A plain file, not next/image: it is already the right size, and the optimizer would delay it. */}
+          <picture>
+            <source media="(max-width: 900px)" srcSet={still + '-m.webp'} />
+            <img src={still + '.webp'} alt="" width={1600} height={900} fetchPriority="high" decoding="sync" />
+          </picture>
+        </div>
+      </div>
 
       <div className="hero__copy" id="dishes">
         {DISHES.map(d => (

@@ -22,13 +22,17 @@ export function buildHero(env: Env) {
   const dishes: HeroDish[] = $$('.dish').map((node, i) => {
     const { clip, still, word = '', accent = '', box: food = '15 15 85 85', fade = '4 4' } = node.dataset;
     const name = $('.dish__title', node).textContent!.replace(/\s+/g, ' ').trim();
-    const box = document.createElement('div'); box.className = 'clip';
+    // The first dish's box and photo come with the page. Its clip starts on the same frame and takes over when it arrives.
+    const box = i ? document.createElement('div') : $('.clip--first'); box.classList.add('clip');
     fade.split(' ').forEach((v, n) => box.style.setProperty(n ? '--fade-bottom' : '--fade-top', v + '%'));
-    const img = new Image(1280, 720); img.alt = ''; if (i && !REDUCED) img.dataset.src = `/media/img/${still}.webp`; else img.src = `/media/img/${still}.webp`;
     const video = document.createElement('video');
     Object.assign(video, { muted: true, playsInline: true, preload: 'auto', width: 1280, height: 720, tabIndex: -1 });
     video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
-    box.append(img, video); stage.append(box);
+    if (i) {
+      const img = new Image(1280, 720); img.alt = ''; box.append(img); stage.append(box);
+      if (REDUCED) img.src = `/media/img/${still}.webp`; else img.dataset.src = `/media/img/${still}.webp`;
+    }
+    box.append(video);
 
     const w = document.createElement('div'); w.className = 'word';
     const letters = [...word].map(c => { const o = document.createElement('span'), s = document.createElement('span'); s.textContent = c; o.append(s); w.append(o); return s; });
@@ -69,10 +73,9 @@ export function buildHero(env: Env) {
   async function loadRest() {
     for (let d; (d = [dishes[Math.max(0, cur)], ...dishes].find(x => x.state === 'idle'));) await load(d);
   }
-  const first = REDUCED ? Promise.resolve() : load(dishes[0]);
-  if (!REDUCED) first.then(loadRest);
-  // The other stills wait for the first clip, so nothing competes with the dish on screen.
-  first.then(() => $$<HTMLImageElement>('img[data-src]', stage).forEach(img => { img.src = img.dataset.src!; }));
+  if (!REDUCED) load(dishes[0]).then(loadRest);
+  // The other photos are asked for as the loader opens, ahead of the clips, so an early scroll never meets an empty stage.
+  const photos = () => $$<HTMLImageElement>('img[data-src]', stage).forEach(img => { img.fetchPriority = 'high'; img.src = img.dataset.src!; });
 
   /* ------------------------------------------------------------ scrub */
   function target(d: HeroDish) {
@@ -201,10 +204,15 @@ export function buildHero(env: Env) {
   }
 
   return {
-    fit: layout,   // called once the fonts are in, just before the loader opens
-    first, lean,
-    firstProgress: () => (REDUCED ? 1 : dishes[0].got),
-    start() { started = true; layout(); if (trigger) update(trigger); else show(0); }
+    lean,
+    photo: $<HTMLImageElement>('img', dishes[0].box).decode().catch(() => {}),
+    /** The first dish is already in place as the loader opens. Its name and price rise in around it. */
+    start() {
+      started = true; layout(); photos();
+      if (trigger) update(trigger); else show(0);
+      const { box } = dishes[0];
+      gsap.killTweensOf(box); gsap.set(box, { scale: 1, xPercent: 0, yPercent: 0, filter: 'blur(0px)', autoAlpha: 1 });
+    }
   };
 }
 export type Hero = ReturnType<typeof buildHero>;

@@ -6,16 +6,19 @@ import { $$, type Env } from './env';
 export function films(env: Env) {
   const all = $$<HTMLVideoElement>('video[data-film]');
   all.forEach(v => { v.muted = true; v.setAttribute('muted', ''); });
-  const load = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
-    const v = target as HTMLVideoElement;
-    if (!isIntersecting || v.src) return;
+  const fill = (v: HTMLVideoElement) => {
+    if (v.src) return;
     v.poster = `/media/v/${v.dataset.film}.jpg`;
     v.src = `/media/v/${v.dataset.film}${'small' in v.dataset ? '-s' : ''}.mp4`;
     load.unobserve(v);
+  };
+  const load = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) fill(target as HTMLVideoElement);
   }), { rootMargin: '60% 0px' });
   const play = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => {
     const v = target as HTMLVideoElement;
-    if (isIntersecting) v.play().catch(() => {}); else v.pause();
+    // After a jump this can run before `load` does, and setting src later would cancel the play for good.
+    if (isIntersecting) { fill(v); v.play().catch(() => {}); } else v.pause();
   }));
   all.forEach(v => { load.observe(v); if (!env.REDUCED) play.observe(v); });
 }

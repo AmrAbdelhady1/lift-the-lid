@@ -212,6 +212,7 @@ export function buildHero(env: Env) {
       if (trigger) update(trigger); else show(0);
       const { box } = dishes[0];
       gsap.killTweensOf(box); gsap.set(box, { scale: 1, xPercent: 0, yPercent: 0, filter: 'blur(0px)', autoAlpha: 1 });
+      gsap.getTweensOf(parts(dishes[0])).forEach(t => t.timeScale(1.6));   // in step with the lid, quicker than between dishes
     }
   };
 }

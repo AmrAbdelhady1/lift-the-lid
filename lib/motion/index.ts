@@ -98,8 +98,8 @@ async function boot(env: Env) {
     gsap.timeline({ onComplete: () => box.remove() })
       .to(s, { v: 100, duration: .15, ease: 'none', onUpdate: paint })
       .to(['.loader__read', '.loader__steam'], { autoAlpha: 0, duration: .15 }, .1)
-      .to('.loader__half--top', { yPercent: -101, duration: .7, ease: 'power3.inOut' }, 0)
-      .to('.loader__half--bottom', { yPercent: 101, duration: .7, ease: 'power3.inOut' }, 0);
+      .to('.loader__half--top', { yPercent: -101, duration: .5, ease: 'power2.inOut' }, 0)
+      .to('.loader__half--bottom', { yPercent: 101, duration: .5, ease: 'power2.inOut' }, 0);
   })();
 }
 

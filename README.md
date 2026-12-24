@@ -41,4 +41,4 @@ The site serves everything in `public/media/` as it is. When you replace a clip 
 
 ## Deploy
 
-On Vercel, import the repository and set **Root Directory** to `lift-the-lid`. Everything else is detected.
+On Vercel, import the repository. The app is at its top level, so leave **Root Directory** empty.

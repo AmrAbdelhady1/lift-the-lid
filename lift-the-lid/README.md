@@ -1,7 +1,7 @@
 # Lift the Lid
 
-The Mr. Biriyaniwala restaurant site as a Next.js app. It is the static site in the folder above, rebuilt with
-React components and the same scroll-scrubbed hero, GSAP animations, Lenis smooth scroll and films.
+The Mr. Biriyaniwala restaurant site: a Next.js app with a scroll-scrubbed hero, GSAP animations, Lenis smooth scroll
+and short films.
 
 ## Run it
 
@@ -33,8 +33,7 @@ page is prerendered once at build time.
 
 ## Media
 
-The files in `public/media/` come from `scripts/process.sh` in the folder above. After rebuilding, copy `media/` over
-`public/media/`. Keep two things:
+The site serves everything in `public/media/` as it is. When you replace a clip or film, keep two things:
 
 - The hero clips have a keyframe every two frames, so scrubbing is instant. Do not re-encode them with longer gaps.
 - The section films are 60 frames a second. In Chrome on Windows a playing film at 30 frames a second or fewer can hold

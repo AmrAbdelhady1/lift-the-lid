@@ -1,4 +1,4 @@
-/* The styles of the static site (../css/style.css), with the four font families pointed at next/font. */
+/* All styles. The four font families come from next/font, set up in app/layout.tsx. */
 /* ------------------------------------------------------------- tokens */
 :root {
   --ink: #0a0706;            /* the exact black behind every render */

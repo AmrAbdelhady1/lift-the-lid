@@ -1,7 +1,7 @@
 import type Lenis from 'lenis';
 import type { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Handles for debugging and the browser tests, as the static site had them.
+// Handles for debugging and the browser tests.
 declare global {
   interface Window { lenisRef?: Lenis; ScrollTrigger?: typeof ScrollTrigger }
 }

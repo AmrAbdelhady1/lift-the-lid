@@ -10,6 +10,16 @@ export const $ = <T extends Element = HTMLElement>(s: string, el: ParentNode = d
 export const $$ = <T extends Element = HTMLElement>(s: string, el: ParentNode = document) => [...el.querySelectorAll(s)] as T[];
 export const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 
+/** Resolves once the page's first paint is on screen, or after a second if the browser never reports one. */
+export const firstPaint = () => new Promise<void>(res => {
+  setTimeout(res, 1000);
+  try {
+    new PerformanceObserver((list, self) => {
+      if (list.getEntriesByName('first-contentful-paint').length) { self.disconnect(); res(); }
+    }).observe({ type: 'paint', buffered: true });
+  } catch { res(); }
+});
+
 /** Resolves on the first `ok` event, rejects on a media error, and gives up quietly after `ms`. */
 export const once = (el: EventTarget, ok: string, ms?: number) => new Promise<void>((res, rej) => {
   const t = ms ? setTimeout(res, ms) : 0;

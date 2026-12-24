@@ -112,14 +112,22 @@ main:focus { outline: none; }
 .clip { position: absolute; aspect-ratio: 16 / 9; visibility: hidden; will-change: transform, filter, opacity;
   -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 var(--fade-top, 4%), #000 calc(100% - var(--fade-bottom, 4%)), transparent); -webkit-mask-composite: source-in;
   mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 var(--fade-top, 4%), #000 calc(100% - var(--fade-bottom, 4%)), transparent); mask-composite: intersect; }
+/* Under the loader, the sections below the hero join one at a time (lay in lib/motion/index.ts),
+   so a phone never has to lay out the whole page in one go. */
+.loading main > :not(.hero, .pin-spacer, .is-laid), .loading .foot:not(.is-laid) { display: none; }
+/* The arch waits for layout() to place it. */
+.loading .hero__arch { visibility: hidden; }
 .clip img, .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* The still is the clip's own first frame. The video only appears once a frame has decoded. */
 .clip video { opacity: 0; transition: opacity .25s linear; }
+/* Clips loading out of sight stay tiny, or the browser counts each one as a big new paint. */
+.clip:not(.is-ready) video { width: 1px; height: 1px; }
 .clip.is-ready video { opacity: 1; }
 .clip.is-ready img { opacity: 0; transition: opacity 0s .25s; }
 
 .hero__copy { position: absolute; left: var(--gut); bottom: 7.25rem; width: min(27rem, 34vw); display: grid; align-items: end; }
 .dish { grid-area: 1 / 1; visibility: hidden; }
+.loading .dish:first-child { visibility: visible; }   /* painted under the loader from the first frame */
 .dish__cat { font: 400 .875rem/1.4 var(--mono); color: var(--accent); }
 .dish__cat [lang] { margin-left: .6rem; font: 400 1.05rem/1 var(--hindi); color: var(--cream-2); }
 .dish__title { margin: .7rem 0 1rem; font: 400 clamp(2.6rem, 4.6vw, 4.75rem)/.98 var(--display); font-variation-settings: "SOFT" 80, "WONK" 1; letter-spacing: -.025em; }
@@ -253,7 +261,7 @@ video[data-film] { display: block; width: 100%; height: 100%; object-fit: cover;
 /* ------------------------------------------------------------ 4 dum */
 .dum { padding-block: clamp(7rem, 15vw, 13rem); }
 .dum__text { margin-top: 2.5rem; font: 400 clamp(2rem, 4.6vw, 4.6rem)/1.14 var(--display); font-variation-settings: "SOFT" 60, "WONK" 0; letter-spacing: -.02em; max-width: 24ch; }
-.js .dum__text .w { opacity: .17; }
+.js .dum__text .w { opacity: .42; }   /* unread words: dim, but still 3:1 against the page */
 .inlay { display: inline-block; vertical-align: -.12em; width: 2.3em; height: .86em; margin: 0 .05em; border-radius: 99px; overflow: hidden; background: var(--ink-3); clip-path: inset(0 calc(50% - .43em) round 99px); }
 .inlay video { width: 100%; height: 100%; object-fit: cover; }
 

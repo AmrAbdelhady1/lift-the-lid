@@ -40,9 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Kept on this computer only: original renders, prompts, the media script, Claude Code settings
+# Kept on this computer only: original renders, prompts, the media script
 /assets/
 /docs/
 /scripts/
-/.claude/
 Thumbs.db

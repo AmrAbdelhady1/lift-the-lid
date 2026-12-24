@@ -47,7 +47,7 @@ export function Footer() {
         <p className="foot__ask"><em>Ek plate aur?</em><span>One more plate? The answer is yes.</span></p>
         <a className="btn" href="#top" data-magnetic><span>Back to the first dish</span></a>
       </div>
-      <p className="foot__mark" id="mark" aria-label="Biriyaniwala">
+      <p className="foot__mark" id="mark" role="img" aria-label="Biriyaniwala">
         {[...'BIRIYANIWALA'].map((c, i) => <span key={i} aria-hidden="true">{c}</span>)}
       </p>
       <div className="wrap foot__end"><p>© <Year /> {SITE.name}, {SITE.city}</p><p>Leftovers are a compliment.</p></div>

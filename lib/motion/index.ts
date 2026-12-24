@@ -33,7 +33,7 @@ function burger(env: Env) {
 }
 
 /* =================================================================== */
-function boot(env: Env) {
+async function boot(env: Env) {
   const { REDUCED, FINE, root } = env;
   gsap.registerPlugin(ScrollTrigger);
   window.ScrollTrigger = ScrollTrigger;
@@ -61,9 +61,18 @@ function boot(env: Env) {
     e.preventDefault(); lenis.start(); lenis.scrollTo(to, { duration: 1.6 });
   }));
 
+  // Built in steps, with a breath between them, so the browser can answer the visitor in the gaps.
+  await wait(0);
   const hero = buildHero(env);
-  buildPage(env);
-  if (FINE && !REDUCED) buildPointer(env, hero.lean);
+  const [display, body, mono, hindi] = ['--font-fraunces', '--font-instrument', '--font-dm-mono', '--font-tiro'].map(env.font);
+  const faces: [string, string?][] = [[`600 40px ${display}`], [`italic 400 40px ${display}`], [`400 16px ${body}`], [`400 14px ${mono}`], [`400 16px ${hindi}`, 'बिरयानी']];
+  const fonts = Promise.all(faces.map(([f, text]) => document.fonts.load(f, text))).then(() => {}, () => {});
+  const built = (async () => {
+    await Promise.race([fonts, wait(2500)]);   // with the real fonts in, each section is laid out once, not twice
+    await lay();
+    await buildPage(env);
+    await wait(0); if (FINE && !REDUCED) buildPointer(env, hero.lean);
+  })();
 
   /* ----------------------------------------------------------- loader */
   (async () => {
@@ -77,12 +86,12 @@ function boot(env: Env) {
     };
     const follow = () => { s.v += (Math.min(96, s.fonts * 20 + hero.firstProgress() * 80) - s.v) * .09; paint(); };
     gsap.ticker.add(follow);
-    const [display, body, mono, hindi] = ['--font-fraunces', '--font-instrument', '--font-dm-mono', '--font-tiro'].map(env.font);
-    const faces: [string, string?][] = [[`600 40px ${display}`], [`italic 400 40px ${display}`], [`400 16px ${body}`], [`400 14px ${mono}`], [`400 16px ${hindi}`, 'बिरयानी']];
-    const fonts = Promise.all(faces.map(([f, text]) => document.fonts.load(f, text))).catch(() => {}).then(() => { s.fonts = 1; });
+    fonts.then(() => { s.fonts = 1; });
     await Promise.race([Promise.all([fonts, hero.first]), wait(4500)]);
+    await built;
     gsap.ticker.remove(follow);
     if (!REDUCED) await gsap.to(s, { v: 100, duration: .6, ease: 'power2.inOut', onUpdate: paint });
+    hero.fit();   // place everything while it is still covered
     root.classList.remove('loading');
     ScrollTrigger.refresh();
     if (REDUCED) { box.remove(); hero.start(); return; }
@@ -92,6 +101,14 @@ function boot(env: Env) {
       .to('.loader__half--bottom', { yPercent: 101, duration: 1.1, ease: 'expo.inOut' }, .15)
       .add(() => { hero.start(); lenis?.start(); }, .7);
   })();
+}
+
+/** Bring in the sections below the hero, one per frame. globals.css hides them until then. */
+async function lay() {
+  for (const s of [...$$('main > :not(.hero, .pin-spacer)'), $('.foot')]) {
+    s.classList.add('is-laid');
+    await Promise.race([new Promise(r => requestAnimationFrame(() => setTimeout(r))), wait(50)]);   // hidden tabs get no frames
+  }
 }
 
 /* ===================================================================

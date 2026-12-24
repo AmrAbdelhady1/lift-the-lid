@@ -24,7 +24,7 @@ export function buildHero(env: Env) {
     const name = $('.dish__title', node).textContent!.replace(/\s+/g, ' ').trim();
     const box = document.createElement('div'); box.className = 'clip';
     fade.split(' ').forEach((v, n) => box.style.setProperty(n ? '--fade-bottom' : '--fade-top', v + '%'));
-    const img = new Image(1280, 720); img.alt = ''; img.src = `/media/img/${still}.webp`;
+    const img = new Image(1280, 720); img.alt = ''; if (i && !REDUCED) img.dataset.src = `/media/img/${still}.webp`; else img.src = `/media/img/${still}.webp`;
     const video = document.createElement('video');
     Object.assign(video, { muted: true, playsInline: true, preload: 'auto', width: 1280, height: 720, tabIndex: -1 });
     video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
@@ -71,6 +71,8 @@ export function buildHero(env: Env) {
   }
   const first = REDUCED ? Promise.resolve() : load(dishes[0]);
   if (!REDUCED) first.then(loadRest);
+  // The other stills wait for the first clip, so nothing competes with the dish on screen.
+  first.then(() => $$<HTMLImageElement>('img[data-src]', stage).forEach(img => { img.src = img.dataset.src!; }));
 
   /* ------------------------------------------------------------ scrub */
   function target(d: HeroDish) {
@@ -148,12 +150,14 @@ export function buildHero(env: Env) {
     const top = copy.top - o.top;
     stage.style.maskImage = beside ? `linear-gradient(90deg, #000 ${x1 - 10}px, transparent ${x1 + 70}px), linear-gradient(90deg, transparent ${x0 - 50}px, #000 ${x0 + 10}px), linear-gradient(#000 ${top - 110}px, transparent ${top}px)` : 'none';
     stage.style.maskComposite = 'intersect, add, add';
+    // Set every word to 100px, then measure them all: one reflow instead of eight.
+    dishes.forEach(d => { d.word.style.fontSize = '100px'; });
+    const widths = dishes.map(d => d.word.offsetWidth / 100), heroHeight = o.height;
     dishes.forEach(d => {
       const [l, t, r, b] = d.food;
       // A letter's top is .2em and its baseline .92em below the top of the word's box.
-      d.word.style.fontSize = '100px';
-      const em = Math.min((wide - (beside ? 0 : 32)) / (d.word.offsetWidth / 100), high * .36), tuck = em * (/[gjpqy]/.test(d.word.textContent ?? '') ? -.24 : -.02);   // room for a letter's tail
-      const w = Math.min(wide * (beside ? 1 : .94) / (r - l), (high - em * .72 + tuck) / ((b - t) * .5625), o.height * 1.42);
+      const em = Math.min((wide - (beside ? 0 : 32)) / widths[d.i], high * .36), tuck = em * (/[gjpqy]/.test(d.word.textContent ?? '') ? -.24 : -.02);   // room for a letter's tail
+      const w = Math.min(wide * (beside ? 1 : .94) / (r - l), (high - em * .72 + tuck) / ((b - t) * .5625), heroHeight * 1.42);
       const top = y0 + (high - em * .72 + tuck - (b - t) * w * .5625) / 2;
       d.word.style.fontSize = em + 'px'; d.word.style.top = top - em * .2 + 'px';
       Object.assign(d.box.style, { width: w + 'px', left: cx - (l + r) / 2 * w + 'px', top: top + em * .72 - tuck - t * w * .5625 + 'px' });
@@ -196,8 +200,8 @@ export function buildHero(env: Env) {
     lean = (nx, ny) => { to[0](-ny * 5); to[1](nx * 7); to[2](-ny * 9); to[3](nx * 13); };
   }
 
-  layout();
   return {
+    fit: layout,   // called once the fonts are in, just before the loader opens
     first, lean,
     firstProgress: () => (REDUCED ? 1 : dishes[0].got),
     start() { started = true; layout(); if (trigger) update(trigger); else show(0); }

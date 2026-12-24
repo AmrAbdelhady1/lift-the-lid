@@ -1,11 +1,12 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $, $$, type Env } from './env';
+import { $, $$, wait, type Env } from './env';
 import { scramble } from './films';
 import { buildLid } from './lid';
 
-/** Sections 3 to 13: everything that moves below the hero. */
-export function buildPage(env: Env) {
+/** Sections 3 to 13: everything that moves below the hero.
+    Pauses between sections, so building them never holds up the page. The loader waits for it to finish. */
+export async function buildPage(env: Env) {
   const { REDUCED, SMALL, FINE, lenis, root } = env;
   if (REDUCED) { root.classList.add('still'); buildLid(env, true); return; }
 
@@ -20,6 +21,7 @@ export function buildPage(env: Env) {
     gsap.to(n, { v: end, duration: 2.2, ease: 'power3.out', onUpdate: () => { b.textContent = String(Math.round(n.v)); }, scrollTrigger: { trigger: b, start: 'top 90%', once: true } });
   });
 
+  await wait(0);
   /* ---- 3 marquee: drifts, and runs with the scroll, faster and leaning */
   {
     const live = { on: false };
@@ -47,6 +49,7 @@ export function buildPage(env: Env) {
     });
   }
 
+  await wait(0);
   /* ---- 5 five steps: pinned, sideways */
   {
     const track = $('.steps__track'), far = () => Math.max(0, track.scrollWidth - innerWidth);
@@ -54,9 +57,11 @@ export function buildPage(env: Env) {
     $$('.step').forEach(s => gsap.fromTo($('.step__media > *', s), { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: move, start: 'left right', end: 'right left', scrub: true } }));
   }
 
+  await wait(0);
   /* ---- 6 the word that opens onto the film */
   buildLid(env, false);
 
+  await wait(0);
   /* ---- 7 spices: the counter follows the list */
   {
     const now = $('#spiceNow'), touch = !matchMedia('(hover: hover)').matches;
@@ -67,6 +72,7 @@ export function buildPage(env: Env) {
     } }));
   }
 
+  await wait(0);
   /* ---- 8 menu: a photo follows the cursor over the big rows */
   if (FINE) {
     const box = $('#thumb'), list = $('#signature'), rows = $$('.sig', list), imgs = $$<HTMLImageElement>('img', box);
@@ -80,6 +86,7 @@ export function buildPage(env: Env) {
     gsap.set(box, { scale: .85 });
   }
 
+  await wait(0);
   /* ---- 9 tandoor: sparks, and cards that lean to the cursor */
   {
     const cv = $<HTMLCanvasElement>('#sparks'), ctx = cv.getContext('2d')!, N = SMALL.matches ? 70 : 160;
@@ -110,6 +117,7 @@ export function buildPage(env: Env) {
     });
   }
 
+  await wait(0);
   /* ---- 10 pour: three words slide in from alternate sides */
   {
     const tl = gsap.timeline({ scrollTrigger: { trigger: '#pour', start: 'top top', end: 'bottom bottom', scrub: true } });
@@ -118,9 +126,11 @@ export function buildPage(env: Env) {
     $$('.dishes figure').forEach((f, i) => gsap.from(f, { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', delay: i * .08, scrollTrigger: { trigger: '.dishes', start: 'top 85%', once: true } }));
   }
 
+  await wait(0);
   /* ---- 13 footer: the wordmark rises from the middle out */
   gsap.from($$('#mark > span'), { yPercent: 105, ease: 'none', stagger: { each: .06, from: 'center' }, scrollTrigger: { trigger: '#mark', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
   ScrollTrigger.sort();   // refresh in page order, whatever order they were made in
-  document.fonts.ready.then(() => ScrollTrigger.refresh());
+  // Fonts that arrive after the loader has gone can move things. Before that, the loader refreshes by itself.
+  document.fonts.ready.then(() => { if (!root.classList.contains('loading')) ScrollTrigger.refresh(); });
 }

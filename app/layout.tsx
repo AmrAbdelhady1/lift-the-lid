@@ -3,10 +3,11 @@ import { DM_Mono, Fraunces, Instrument_Sans, Tiro_Devanagari_Hindi } from 'next/
 import './globals.css';
 
 // Self-hosted by next/font. globals.css reads them through these four variables.
+// Only the headline and body fonts are preloaded: the other two are for small text.
 const fraunces = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['SOFT', 'WONK', 'opsz'], variable: '--font-fraunces' });
 const instrument = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument' });
-const dmMono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-dm-mono' });
-const tiro = Tiro_Devanagari_Hindi({ subsets: ['devanagari', 'latin'], weight: '400', variable: '--font-tiro' });
+const dmMono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], preload: false, variable: '--font-dm-mono' });
+const tiro = Tiro_Devanagari_Hindi({ subsets: ['devanagari', 'latin'], weight: '400', preload: false, variable: '--font-tiro' });
 
 export const metadata: Metadata = {
   title: 'Mr. Biriyaniwala | Hyderabadi dum biryani and charcoal tandoor, Adelaide',
